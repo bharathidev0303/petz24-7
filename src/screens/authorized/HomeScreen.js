@@ -248,6 +248,10 @@ const HomeScreen = () => {
     navigation.navigate('Shop');
   };
 
+  const openInsurance = () => {
+    navigation.navigate('Insurance');
+  };
+
   const openMainMenuItem = pet => {
     if (!pet?.pet_id) return;
 
@@ -293,6 +297,15 @@ const HomeScreen = () => {
         }>
         <View style={styles.welcomeRow}>
           <AppText style={styles.welcomeText}>Welcome, {user?.name || 'Guest'}!</AppText>
+        </View>
+
+        <View style={styles.insuranceBtnWrap}>
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={openInsurance}
+            style={styles.insuranceBtn}>
+            <AppText style={styles.insuranceBtnText}>Pet Insurance</AppText>
+          </TouchableOpacity>
         </View>
 
         <HomeBannerCarousel banners={homeData?.banners} />
@@ -360,6 +373,21 @@ const createStyles = colors => ({
     fontSize: 18,
     fontWeight: '700',
     color: colors.primary,
+  },
+  insuranceBtnWrap: {
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+  },
+  insuranceBtn: {
+    backgroundColor: colors.primary,
+    borderRadius: 10,
+    paddingVertical: 12,
+    alignItems: 'center',
+  },
+  insuranceBtnText: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: colors.white,
   },
   centered: {
     flex: 1,

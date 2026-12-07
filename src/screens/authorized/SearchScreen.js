@@ -112,7 +112,7 @@ const SearchScreen = () => {
     }
     if (isCollectionMode) {
       return {
-        pet_id: collectionPetId,
+        pet_id: collectionProductTypeId ? undefined : collectionPetId,
         product_type_id: collectionProductTypeId,
         brandText: collectionBrandText,
       };
@@ -198,8 +198,8 @@ const SearchScreen = () => {
 
     try {
       const filterResponse = await productsAPI.getCollectionFilters({
-        pet_id: collectionPetId,
-        product_type_id: collectionProductTypeId,
+        pet_id: requestParams?.pet_id,
+        product_type_id: requestParams?.product_type_id,
         brandText: collectionBrandText,
       });
 
@@ -207,8 +207,8 @@ const SearchScreen = () => {
       setFilters(filterData);
 
       await fetchProducts({
-        pet_id: collectionPetId,
-        product_type_id: collectionProductTypeId,
+        pet_id: requestParams?.pet_id,
+        product_type_id: requestParams?.product_type_id,
         brandText: collectionBrandText,
         nextPage: 1,
         append: false,
@@ -459,7 +459,7 @@ const SearchScreen = () => {
     setLoadingMore(true);
     try {
       await fetchProducts({
-        pet_id: collectionPetId,
+        pet_id: requestParams.pet_id,
         product_type_id: requestParams.product_type_id,
         brandText: requestParams.brandText,
         nextPage: page + 1,

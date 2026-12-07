@@ -7,12 +7,18 @@ const appendArrayParams = (payload, key, values = []) => {
 };
 
 export const productsAPI = {
-  getCollectionFilters: ({ pet_id, product_type_id, brandText = 'search' }) =>
-    apiClient.postUrlEncoded(ENDPOINTS.COLLECTION_FILTERS, {
-      pet_id,
-      product_type_id,
-      brandText,
-    }),
+  getCollectionFilters: ({ pet_id, product_type_id, brandText = 'search' }) => {
+    const payload = { brandText };
+
+    if (pet_id !== undefined && pet_id !== null && String(pet_id).length > 0) {
+      payload.pet_id = pet_id;
+    }
+    if (product_type_id !== undefined && product_type_id !== null && String(product_type_id).length > 0) {
+      payload.product_type_id = product_type_id;
+    }
+
+    return apiClient.postUrlEncoded(ENDPOINTS.COLLECTION_FILTERS, payload);
+  },
 
   getCollectionProducts: ({
     pet_id,
