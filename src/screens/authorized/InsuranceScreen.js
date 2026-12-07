@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { View, StyleSheet, ActivityIndicator, Linking, Platform } from 'react-native';
 import { WebView } from 'react-native-webview';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import AppText from '../../components/AppText';
 import SubScreenHeader from '../../components/view/SubScreenHeader';
 import { useThemedStyles } from '../../theme/useThemedStyles';
@@ -39,10 +39,12 @@ const InsuranceScreen = () => {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
   const navigation = useNavigation();
+  const route = useRoute();
   const webRef = useRef(null);
   const [loading, setLoading] = useState(true);
   const embedUrl = useMemo(() => getGuavaSureEmbedUrl(), []);
   const canLoad = isGuavaSureConfigured() && Boolean(embedUrl);
+  const headerTitle = route.params?.companyName || 'Pet Insurance';
 
   const openExternal = useCallback(async url => {
     const trimmed = String(url || '').trim();
@@ -108,7 +110,7 @@ const InsuranceScreen = () => {
 
   return (
     <View style={styles.container}>
-      <SubScreenHeader title="Pet Insurance" onBack={() => navigation.goBack()} />
+      <SubScreenHeader title={headerTitle} onBack={() => navigation.goBack()} />
 
       <View style={styles.webviewWrap}>
         {canLoad ? (

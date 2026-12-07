@@ -4,7 +4,7 @@ import AppText from './AppText';
 import { useThemedStyles } from '../../theme/useThemedStyles';
 import { useTheme } from '../../theme/ThemeContext';
 
-const HomeQuickServices = ({ onConsultationPress, onChatPress, onPharmacyPress }) => {
+const HomeQuickServices = ({ onConsultationPress, onChatPress, onInsurancePress }) => {
   const styles = useThemedStyles(createStyles);
   const { colors } = useTheme();
 
@@ -20,8 +20,8 @@ const HomeQuickServices = ({ onConsultationPress, onChatPress, onPharmacyPress }
       backgroundColor: colors.quickService2,
     },
     {
-      id: 'pharmacy',
-      label: 'Pharmacy',
+      id: 'insurance',
+      label: 'Pet Health Insurance',
       backgroundColor: colors.quickService3,
     },
   ];
@@ -29,7 +29,7 @@ const HomeQuickServices = ({ onConsultationPress, onChatPress, onPharmacyPress }
   const handlers = {
     consultation: onConsultationPress,
     chat: onChatPress,
-    pharmacy: onPharmacyPress,
+    insurance: onInsurancePress,
   };
 
   return (

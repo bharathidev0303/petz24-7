@@ -236,10 +236,6 @@ const HomeScreen = () => {
     navigation.navigate('ChatDoctor');
   };
 
-  const openVetPharmacy = () => {
-    navigation.navigate('StaticContent', { contentKey: 'vetPharmacy' });
-  };
-
   const openContact = () => {
     navigation.navigate('Contact');
   };
@@ -249,7 +245,7 @@ const HomeScreen = () => {
   };
 
   const openInsurance = () => {
-    navigation.navigate('Insurance');
+    navigation.navigate('InsuranceCompanies');
   };
 
   const openMainMenuItem = pet => {
@@ -299,22 +295,13 @@ const HomeScreen = () => {
           <AppText style={styles.welcomeText}>Welcome, {user?.name || 'Guest'}!</AppText>
         </View>
 
-        <View style={styles.insuranceBtnWrap}>
-          <TouchableOpacity
-            activeOpacity={0.85}
-            onPress={openInsurance}
-            style={styles.insuranceBtn}>
-            <AppText style={styles.insuranceBtnText}>Pet Insurance</AppText>
-          </TouchableOpacity>
-        </View>
-
         <HomeBannerCarousel banners={homeData?.banners} />
 
         <View style={styles.bodyContent}>
           <HomeQuickServices
             onConsultationPress={openDoctorConsultation}
             onChatPress={openChatWithDoctor}
-            onPharmacyPress={openVetPharmacy}
+            onInsurancePress={openInsurance}
           />
 
           <MenuListSection data={menuData} onPetPress={openMainMenuItem} />
@@ -373,21 +360,6 @@ const createStyles = colors => ({
     fontSize: 18,
     fontWeight: '700',
     color: colors.primary,
-  },
-  insuranceBtnWrap: {
-    paddingHorizontal: 16,
-    paddingBottom: 12,
-  },
-  insuranceBtn: {
-    backgroundColor: colors.primary,
-    borderRadius: 10,
-    paddingVertical: 12,
-    alignItems: 'center',
-  },
-  insuranceBtnText: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: colors.white,
   },
   centered: {
     flex: 1,

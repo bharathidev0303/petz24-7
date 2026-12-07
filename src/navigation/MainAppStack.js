@@ -23,6 +23,7 @@ import AddEditPetScreen from '../screens/authorized/AddEditPetScreen';
 import ChatDoctorScreen from '../screens/authorized/ChatDoctorScreen';
 import ChatDoctorBookingScreen from '../screens/authorized/ChatDoctorBookingScreen';
 import TawkChatScreen from '../screens/authorized/TawkChatScreen';
+import InsuranceCompaniesScreen from '../screens/authorized/InsuranceCompaniesScreen';
 import InsuranceScreen from '../screens/authorized/InsuranceScreen';
 import AppearanceScreen from '../screens/authorized/AppearanceScreen';
 
@@ -72,6 +73,11 @@ const MainAppStack = () => (
     <Stack.Screen name="ChatDoctor" component={ChatDoctorScreen} options={stackTransition} />
     <Stack.Screen name="ChatDoctorBooking" component={ChatDoctorBookingScreen} options={stackTransition} />
     <Stack.Screen name="TawkChat" component={TawkChatScreen} options={stackTransition} />
+    <Stack.Screen
+      name="InsuranceCompanies"
+      component={InsuranceCompaniesScreen}
+      options={stackTransition}
+    />
     <Stack.Screen name="Insurance" component={InsuranceScreen} options={stackTransition} />
     <Stack.Screen name="QuickBooking" component={QuickBookingScreen} options={stackTransition} />
     <Stack.Screen name="MyBooking" component={MyBookingScreen} options={stackTransition} />
